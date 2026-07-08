@@ -1,0 +1,15 @@
+{
+  "name": "jacque-hayar-nutritionist",
+  "version": "1.0.0",
+  "description": "Jacqueline Hayar - Registered Dietitian Nutritionist website",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"No tests specified\""
+  },
+  "keywords": ["nutrition", "wellness", "dietitian"],
+  "author": "Jacqueline Hayar",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
+  }
+}
