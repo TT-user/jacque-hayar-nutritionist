@@ -404,6 +404,22 @@ section { padding: 96px 0; }
 }
 
 /* ===== Focus chips ===== */
+.focus { position: relative; }
+
+.focus::before,
+.focus::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--plum) 40%, #FFF7FB 50%, var(--plum) 60%, transparent 100%);
+  filter: blur(.4px);
+}
+
+.focus::before { top: 0; }
+.focus::after { bottom: 0; }
+
 .chip-grid {
   display: flex;
   flex-wrap: wrap;
