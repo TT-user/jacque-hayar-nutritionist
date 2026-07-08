@@ -537,7 +537,7 @@ section { padding: 96px 0; }
 
 .contact-info p a { color: var(--ink); text-decoration: none; font-weight: 500; }
 .contact-info p a:hover { color: var(--plum); }
-.contact-info i, .contact-info svg { width: 18px; height: 18px; color: var(--plum); flex-shrink: 0; margin-top: 2px; }
+.contact-info > p i, .contact-info > p svg { width: 18px; height: 18px; color: var(--plum); flex-shrink: 0; margin-top: 2px; }
 
 .contact-map-cta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
 
