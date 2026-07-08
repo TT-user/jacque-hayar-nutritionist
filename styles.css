@@ -17,6 +17,14 @@
 
 html { scroll-behavior: smooth; }
 
+html, body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -531,7 +539,7 @@ section { padding: 96px 0; }
 .contact-info p a:hover { color: var(--plum); }
 .contact-info i, .contact-info svg { width: 18px; height: 18px; color: var(--plum); flex-shrink: 0; margin-top: 2px; }
 
-.contact-map-cta { margin-top: 20px; }
+.contact-map-cta { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
 
 .contact-map {
   border-radius: var(--radius-md);
@@ -597,8 +605,9 @@ section { padding: 96px 0; }
 .final-cta-media img {
   border-radius: var(--radius-md);
   width: 100%;
-  aspect-ratio: 4/5;
+  aspect-ratio: 9/8;
   object-fit: cover;
+  object-position: center 100%;
   transform: translateY(24px);
   box-shadow: 0 20px 40px rgba(43, 30, 39, .18);
 }
@@ -666,12 +675,19 @@ section { padding: 96px 0; }
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 24px rgba(0,0,0,.2);
+  box-shadow: 0 10px 24px rgba(0,0,0,.2), 0 0 0 0 rgba(37, 211, 102, .6);
   z-index: 200;
   transition: transform .2s ease;
+  animation: wa-pulse 2.4s ease-out infinite;
 }
-.wa-float:hover { transform: scale(1.08); }
+.wa-float:hover { transform: scale(1.08); animation-play-state: paused; }
 .wa-float i, .wa-float svg { width: 28px; height: 28px; color: var(--white); }
+
+@keyframes wa-pulse {
+  0% { box-shadow: 0 10px 24px rgba(0,0,0,.2), 0 0 0 0 rgba(37, 211, 102, .55); }
+  70% { box-shadow: 0 10px 24px rgba(0,0,0,.2), 0 0 0 14px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 10px 24px rgba(0,0,0,.2), 0 0 0 0 rgba(37, 211, 102, 0); }
+}
 
 /* ===== Scroll reveal ===== */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
@@ -680,6 +696,7 @@ section { padding: 96px 0; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee-track, .testimonial-track { animation: none; }
+  .wa-float { animation: none; }
   html { scroll-behavior: auto; }
 }
 
